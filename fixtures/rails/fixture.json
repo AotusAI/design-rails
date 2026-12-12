@@ -1,0 +1,18 @@
+{
+  "adapter": "rails",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "nav",
+          "expect": "app/views/shared/_nav.html.erb"
+        },
+        {
+          "id": "title",
+          "expect": "app/views/pages/home.html.erb"
+        }
+      ]
+    }
+  ]
+}

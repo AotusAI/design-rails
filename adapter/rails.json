@@ -1,0 +1,88 @@
+{
+  "id": "rails",
+  "name": "Ruby on Rails",
+  "version": "1.0.0",
+  "tier": 2,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "Rails views with ERB, ViewComponent and Hotwire.",
+  "detect": {
+    "files": [
+      "config/application.rb",
+      "bin/rails",
+      "app/views/**/*.html.erb"
+    ],
+    "gems": [
+      "rails"
+    ],
+    "weights": {
+      "file": 0.3,
+      "dep": 0.5
+    }
+  },
+  "devServer": {
+    "command": "bin/rails server",
+    "url": "http://127.0.0.1:3000",
+    "alternatives": [
+      {
+        "when": "Procfile.dev",
+        "command": "bin/dev"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "rails-annotate"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "app/components/**/*.rb",
+      "app/components/**/*.html.erb",
+      "app/views/shared/**/*.html.erb"
+    ],
+    "exclude": [],
+    "kind": "view-component"
+  },
+  "styling": [
+    {
+      "glob": "*.erb",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "app/assets/stylesheets/application.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "RAILS_ENV=production bin/rails assets:precompile"
+    ],
+    "outputGlobs": [
+      "public/assets/**/*.{js,css}"
+    ],
+    "forbidden": [
+      "annotate_rendered_view_with_filenames"
+    ]
+  },
+  "promote": {
+    "routeFile": "app/views/pages/{route}.html.erb",
+    "indexFile": "app/views/pages/home.html.erb",
+    "componentFile": "app/views/shared/_{kebab}.html.erb",
+    "assetDir": "app/assets/images/",
+    "assetUrl": "/assets/",
+    "fontDir": "app/assets/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "app/assets/stylesheets/fonts.css",
+    "motion": "css",
+    "rules": "Write ERB views and partials. Add a route in config/routes.rb to a PagesController action. Use image_tag and asset_path for assets. Reuse components from components.json."
+  },
+  "editRulesFile": "skills/rails-design/SKILL.md"
+}
